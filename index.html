@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jacob-Ware — #1 Güvenilir ve Tespit Edilmez Yazılım Mağazası.">
+  <title>Ana Sayfa - Jacob-Ware</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    /* Hero Slideshow */
+    .hero__slideshow {
+      position: relative;
+      width: 480px;
+      height: 300px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+    .hero__slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
+    .hero__slideshow img.active { opacity: 1; }
+    .hero__slideshow-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+    .hero__slideshow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+    }
+    .hero__slideshow-dot.active {
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255,255,255,0.5);
+      width: 18px;
+      border-radius: 3px;
+    }
+
+    /* Products 3-column */
+    .products__grid--3 {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Product Image Slideshow */
+    .product-card__slideshow {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 180px;
+      margin-bottom: 16px;
+    }
+    .product-card__slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .product-card__slideshow img.active { opacity: 1; }
+
+
+
+    /* Product pricing list */
+    .product-card__pricing {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .product-card__pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+    .product-card__pricing-row span:first-child { color: var(--text-secondary); }
+    .product-card__pricing-row span:last-child {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+
+    /* Feature list */
+    .product-card__features {
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .product-card__feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .product-card__feature::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Coming soon */
+    .product-card--coming-soon { opacity: 0.7; position: relative; }
+    .product-card--coming-soon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(5,5,5,0.3);
+      border-radius: var(--radius-xl);
+      pointer-events: none;
+    }
+    .coming-soon-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(255,255,255,0.1);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .product-card__cta { margin-top: 16px; }
+    .product-card__cta .btn { width: 100%; justify-content: center; }
+
+    @media (max-width: 1024px) {
+      .products__grid--3 { grid-template-columns: 1fr; }
+      .hero__slideshow { width: 400px; height: 250px; margin: 0 auto; }
+    }
+    @media (max-width: 768px) {
+      .hero__slideshow { width: 100%; max-width: 420px; height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow ambient-glow--1"></div>
+  <div class="ambient-glow ambient-glow--2"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon"><img src="assets/logo.png" alt="Jacob-Ware Logo"></div>
+      <span>Jacob-Ware</span>
+    </a>
+    <ul class="navbar__links" id="navLinks">
+      <li><a href="index.html" class="navbar__link navbar__link--active">Ana Sayfa</a></li>
+      <li><a href="products.html" class="navbar__link">Ürünler</a></li>
+      <li><a href="announcements.html" class="navbar__link">📢 Duyurular</a></li>
+      <li><a href="https://discord.gg/jacobware" target="_blank" class="navbar__link navbar__link--accent">Discord</a></li>
+    </ul>
+    <div class="navbar__hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <video autoplay muted loop playsinline>
+        <source src="assets/hero-video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero__content">
+      <div class="hero__text">
+        <div class="hero__badge">#1 Güvenilir Kaynak</div>
+        <h1 class="hero__title">
+          #1 Tespit<br>Edilmez<br><span>Güvenilir</span> Yazılım<br>Mağazası
+        </h1>
+        <p class="hero__description">
+          Geniş ve özel ürün kataloğumuz ile oyun deneyiminizi geliştirin. 
+          Güvenli, hızlı ve %100 tespit edilmez çözümler.
+        </p>
+        <div class="hero__actions">
+          <a href="products.html" class="btn btn--primary"><span class="btn__icon">🚀</span> Hemen Başla</a>
+          <a href="announcements.html" class="btn btn--outline"><span class="btn__icon">📊</span> Ürün Durumları</a>
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--discord"><span class="btn__icon">💬</span> Discord</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__slideshow" id="heroSlideshow">
+          <img src="assets/ss1.png" alt="Screenshot 1" class="active">
+          <img src="assets/ss2.png" alt="Screenshot 2">
+          <img src="assets/ss3.png" alt="Screenshot 3">
+          <div class="hero__slideshow-dots">
+            <div class="hero__slideshow-dot active" data-index="0"></div>
+            <div class="hero__slideshow-dot" data-index="1"></div>
+            <div class="hero__slideshow-dot" data-index="2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- VANGUARD VIDEO SECTION -->
+  <section class="section" style="padding-top: 20px; padding-bottom: 20px; text-align: center;">
+    <video autoplay muted loop playsinline style="max-width: 600px; width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+      <source src="assets/jacob-video-2.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section products" id="products">
+    <div class="section__header reveal">
+      <h2 class="section__title">Ürünlerimiz</h2>
+      <p class="section__subtitle">Oyun ihtiyaçlarınız için mükemmel paketi seçin</p>
+    </div>
+    <div class="products__grid--3">
+
+      <!-- VGC-Private -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card__header">
+          <h3 class="product-card__name">VGC-Private</h3>
+          <span class="product-card__badge product-card__badge--popular">Popüler</span>
+        </div>
+        <div class="product-card__slideshow" data-slideshow>
+          <img src="assets/vgc-private-1.png" alt="VGC Private 1" class="active">
+          <img src="assets/vgc-private-2.png" alt="VGC Private 2">
+          <img src="assets/vgc-private-3.png" alt="VGC Private 3">
+        </div>
+        <p class="product-card__description">
+          Got V4lorant access issues stopping you from playing?
+          Tired of complicated setups, sp00fing, and wasting hours just to get back in?
+        </p>
+        <p class="product-card__description" style="font-weight:700; color:var(--text-primary); font-size:0.95rem; margin-bottom:8px;">
+          SAY GOODBYE TO V4NGU4RD
+        </p>
+        <div class="product-card__info" style="margin-bottom:16px;">
+          <div class="product-card__info-title">ONE-CLICK ACCESS SYSTEM</div>
+          <p class="product-card__info-text" style="margin-bottom:10px;">
+            No manual setup. No extra tools. No step-by-step headaches. NO V4NGU4RD.<br>
+            Launch once — you're ready to play.
+          </p>
+          <div class="product-card__info-title" style="margin-top:12px;">WHAT YOU GET:</div>
+          <div class="product-card__features">
+            <div class="product-card__feature">Completely disables VGC</div>
+            <div class="product-card__feature">Byp4ss V4lorant HWID B4n (VAN 152)</div>
+            <div class="product-card__feature">One-click launch — no configuration needed</div>
+            <div class="product-card__feature">No extra PC needed</div>
+            <div class="product-card__feature">Stable and error-free</div>
+            <div class="product-card__feature">No disconnection and kick issues</div>
+            <div class="product-card__feature">No external tools or complex processes</div>
+            <div class="product-card__feature">Designed for instant usability and convenience</div>
+          </div>
+        </div>
+        <div class="product-card__pricing">
+          <div class="product-card__pricing-row"><span>3 Days</span><span>$40</span></div>
+          <div class="product-card__pricing-row"><span>7 Days</span><span>$75</span></div>
+          <div class="product-card__pricing-row"><span>Month</span><span>$250</span></div>
+        </div>
+        <div class="product-card__cta">
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--primary"><span class="btn__icon">🛒</span> Satın Al</a>
+        </div>
+      </div>
+
+      <!-- Emulator-Private -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card__header">
+          <h3 class="product-card__name">Emulator-Private</h3>
+          <span class="product-card__badge product-card__badge--special">Özel</span>
+        </div>
+        <div class="product-card__slideshow" data-slideshow>
+          <img src="assets/emulator-private-1.png" alt="Emulator Private 1" class="active">
+          <img src="assets/emulator-private-2.png" alt="Emulator Private 2">
+        </div>
+        <p class="product-card__description" style="font-weight:700; color:var(--text-primary); font-size:0.95rem;">
+          Private Emu
+        </p>
+        <div class="product-card__info" style="margin-bottom:16px;">
+          <div class="product-card__info-title">Features</div>
+          <div class="product-card__features">
+            <div class="product-card__feature">Completely uninstall VGC</div>
+            <div class="product-card__feature">Bypasses VAN152 & all VAN errors</div>
+            <div class="product-card__feature">Play with Vanguard closed</div>
+            <div class="product-card__feature">Use any detected or undetected cheats</div>
+            <div class="product-card__feature">One-click launch</div>
+            <div class="product-card__feature">No extra PC or tools required</div>
+            <div class="product-card__feature">Instant usability</div>
+          </div>
+        </div>
+        <div class="product-card__pricing">
+          <div class="product-card__pricing-row"><span>1 Day Key</span><span>$10</span></div>
+          <div class="product-card__pricing-row"><span>3 Day Key</span><span>$18</span></div>
+          <div class="product-card__pricing-row"><span>7 Day Key</span><span>$32</span></div>
+          <div class="product-card__pricing-row"><span>15 Day Key</span><span>$52</span></div>
+          <div class="product-card__pricing-row"><span>30 Day Key</span><span>$70</span></div>
+          <div class="product-card__pricing-row"><span>90 Day Key</span><span>$115</span></div>
+          <div class="product-card__pricing-row"><span>Lifetime Key</span><span>$175</span></div>
+        </div>
+        <div class="product-card__cta">
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--primary"><span class="btn__icon">🛒</span> Satın Al</a>
+        </div>
+      </div>
+
+      <!-- Val-Private -->
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card__header">
+          <h3 class="product-card__name">Val-Private</h3>
+          <span class="product-card__badge product-card__badge--popular">Popüler</span>
+        </div>
+        <div class="product-card__slideshow" data-slideshow>
+          <img src="assets/val-private-1.png" alt="Val Private 1" class="active">
+          <img src="assets/val-private-2.jpg" alt="Val Private 2">
+        </div>
+        <p class="product-card__description" style="font-weight:700; color:var(--text-primary); font-size:0.95rem;">Premium Yazılım Deneyimi</p>
+        <div class="product-card__info" style="margin-bottom:16px;">
+          <div class="product-card__features">
+            <div class="product-card__feature">Gelişmiş Performans Optimizasyonu</div>
+            <div class="product-card__feature">Kesintisiz ve Hızlı Erişim</div>
+            <div class="product-card__feature">Genişletilmiş Görsel Arayüz Desteği</div>
+            <div class="product-card__feature">Özel Sistem İyileştirmeleri</div>
+            <div class="product-card__feature">Otomatik Güncelleme Sistemi</div>
+            <div class="product-card__feature">7/24 Teknik Destek</div>
+            <div class="product-card__feature">Kolay Kurulum</div>
+          </div>
+        </div>
+        <div class="product-card__pricing">
+          <div class="product-card__pricing-row"><span>3 Day Key</span><span>$10</span></div>
+          <div class="product-card__pricing-row"><span>1 Week Key</span><span>$25</span></div>
+          <div class="product-card__pricing-row"><span>1 Month Key</span><span>$40</span></div>
+          <div class="product-card__pricing-row"><span>Lifetime Key</span><span>$60</span></div>
+        </div>
+        <div class="product-card__cta">
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--primary"><span class="btn__icon">🛒</span> Satın Al</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features" id="features">
+    <div class="section__header reveal">
+      <h2 class="section__title">Neden Jacob-Ware?</h2>
+      <p class="section__subtitle">Farkımızı keşfedin</p>
+    </div>
+    <div class="features__grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-card__icon">🛡️</div>
+        <h3 class="feature-card__title">Tespit Edilmez</h3>
+        <p class="feature-card__text">Sürekli güncellenen altyapımız sayesinde ürünlerimiz tamamen güvenli ve sorunsuz bir deneyim sunar.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-card__icon">⚡</div>
+        <h3 class="feature-card__title">Anında Teslimat</h3>
+        <p class="feature-card__text">Satın alma işleminizin ardından ürününüz anında hesabınıza tanımlanır. Bekleme süresi yok.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-card__icon">🔧</div>
+        <h3 class="feature-card__title">7/24 Destek</h3>
+        <p class="feature-card__text">Uzman destek ekibimiz Discord üzerinden 7/24 yardımınıza hazır. Her sorununuz anında çözülür.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-card__icon">⚙️</div>
+        <h3 class="feature-card__title">Sorunsuz Entegrasyon</h3>
+        <p class="feature-card__text">Sistemlerinizi yormadan temiz ve güvenilir bir çalışma mantığı ile yüksek performanslı entegrasyon sağlar.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- STATUS -->
+  <section class="section status" id="status">
+    <div class="section__header reveal">
+      <h2 class="section__title">Ürün Durumu</h2>
+      <p class="section__subtitle">Anlık güncelleme takibi</p>
+    </div>
+    <div class="status__grid">
+      <div class="status-card reveal reveal-delay-1">
+        <div class="status-card__header">
+          <h3 class="status-card__name">VGC-Private</h3>
+          <span class="status-card__badge status-card__badge--undetected">Undetected</span>
+        </div>
+        <p class="status-card__text">Ürün şu anda tamamen güvenli ve tespit edilmemiş durumda.</p>
+      </div>
+      <div class="status-card reveal reveal-delay-2">
+        <div class="status-card__header">
+          <h3 class="status-card__name">Emulator-Private</h3>
+          <span class="status-card__badge status-card__badge--undetected">Undetected</span>
+        </div>
+        <p class="status-card__text">Ürün şu anda tamamen güvenli ve tespit edilmemiş durumda.</p>
+      </div>
+      <div class="status-card reveal reveal-delay-3" style="grid-column: 1 / -1; max-width: 488px; margin: 0 auto;">
+        <div class="status-card__header">
+          <h3 class="status-card__name">Val-Private</h3>
+          <span class="status-card__badge status-card__badge--undetected">Undetected</span>
+        </div>
+        <p class="status-card__text">Ürün şu anda tamamen güvenli ve tespit edilmemiş durumda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="section__header reveal">
+      <h2 class="section__title">Sıkça Sorulan Sorular</h2>
+      <p class="section__subtitle">Merak ettikleriniz</p>
+    </div>
+    <div class="faq__list">
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-item__question" onclick="toggleFaq(this)"><span>Ürünler güvenli mi?</span><span class="faq-item__icon">+</span></div>
+        <div class="faq-item__answer"><p>Evet, tüm ürünlerimiz düzenli olarak güncellenmekte ve anti-cheat sistemlerine karşı sürekli test edilmektedir.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-item__question" onclick="toggleFaq(this)"><span>Ödeme yaptıktan sonra ne kadar sürede teslim edilir?</span><span class="faq-item__icon">+</span></div>
+        <div class="faq-item__answer"><p>Ödeme onaylandıktan sonra ürününüz anında teslim edilir. Discord üzerinden otomatik sistem ile hesabınıza tanımlanır.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-4">
+        <div class="faq-item__question" onclick="toggleFaq(this)"><span>Hangi oyunları destekliyorsunuz?</span><span class="faq-item__icon">+</span></div>
+        <div class="faq-item__answer"><p>VGC-Private, Emulator-Private ve Val-Private ürünlerimiz ile Valorant için tam destek sağlıyoruz.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo">
+      <div class="footer__logo-icon"><img src="assets/logo.png" alt="Jacob-Ware Logo"></div>
+      <span>Jacob-Ware</span>
+    </div>
+    <p class="footer__text">© 2026 Jacob-Ware Software — Tüm Hakları Saklıdır</p>
+    <div class="footer__links">
+      <a href="index.html" class="footer__link">Ana Sayfa</a>
+      <a href="products.html" class="footer__link">Ürünler</a>
+      <a href="https://discord.gg/jacobware" class="footer__link">Discord</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Hero Slideshow
+    (function() {
+      const slideshow = document.getElementById('heroSlideshow');
+      if (!slideshow) return;
+      const images = slideshow.querySelectorAll('img');
+      const dots = slideshow.querySelectorAll('.hero__slideshow-dot');
+      let current = 0;
+      function showSlide(i) {
+        images.forEach(img => img.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        images[i].classList.add('active');
+        dots[i].classList.add('active');
+        current = i;
+      }
+      setInterval(() => showSlide((current + 1) % images.length), 4000);
+      dots.forEach(dot => dot.addEventListener('click', () => showSlide(parseInt(dot.dataset.index))));
+    })();
+
+    // Product Card Slideshows
+    document.querySelectorAll('[data-slideshow]').forEach(slideshow => {
+      const imgs = slideshow.querySelectorAll('img');
+      if (imgs.length < 2) return;
+      let idx = 0;
+      setInterval(() => {
+        imgs[idx].classList.remove('active');
+        idx = (idx + 1) % imgs.length;
+        imgs[idx].classList.add('active');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

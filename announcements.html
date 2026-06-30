@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jacob-Ware Duyurular — Ürün durumları ve anlık güncelleme takibi.">
+  <title>Duyurular - Jacob-Ware</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    .announcements-hero {
+      padding: 140px 48px 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .announcements-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    }
+
+    .announcements-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      animation: heroFadeIn 0.8s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    .announcements-hero__sub {
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: heroFadeIn 0.8s 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    /* Status timeline */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.05));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+      animation: heroFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.35s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.65s; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 28px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+      z-index: 1;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      transition: all var(--transition-smooth);
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-card-hover);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .timeline-card__date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .timeline-card__title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timeline-card__text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .timeline-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .timeline-tag--update {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .timeline-tag--new {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .timeline-tag--alert {
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 768px) {
+      .announcements-hero {
+        padding: 120px 24px 40px;
+      }
+      .timeline {
+        padding-left: 32px;
+      }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Effects -->
+  <div class="ambient-glow ambient-glow--1"></div>
+  <div class="ambient-glow ambient-glow--2"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">
+        <img src="assets/logo.png" alt="Jacob-Ware Logo">
+      </div>
+      <span>Jacob-Ware</span>
+    </a>
+    <ul class="navbar__links" id="navLinks">
+      <li><a href="index.html" class="navbar__link">Ana Sayfa</a></li>
+      <li><a href="products.html" class="navbar__link">Ürünler</a></li>
+      <li><a href="announcements.html" class="navbar__link navbar__link--active">📢 Duyurular</a></li>
+      <li><a href="https://discord.gg/jacobware" target="_blank" class="navbar__link navbar__link--accent">Discord</a></li>
+    </ul>
+    <div class="navbar__hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="announcements-hero">
+    <h1 class="announcements-hero__title">Ürün Durumu</h1>
+    <p class="announcements-hero__sub">Anlık güncelleme takibi</p>
+  </section>
+
+  <!-- ========== STATUS CARDS ========== -->
+  <section class="section status" style="padding-top: 40px;">
+    <div class="status__grid">
+      <div class="status-card reveal reveal-delay-1">
+        <div class="status-card__header">
+          <h3 class="status-card__name">VGC-Private</h3>
+          <span class="status-card__badge status-card__badge--undetected">✅ Undetected</span>
+        </div>
+        <p class="status-card__text">
+          Ürün şu anda tamamen güvenli ve tespit edilmemiş durumda. Sorunsuz bir 
+          şekilde kullanabilirsiniz.
+        </p>
+      </div>
+      <div class="status-card reveal reveal-delay-2">
+        <div class="status-card__header">
+          <h3 class="status-card__name">Emulator-Private</h3>
+          <span class="status-card__badge status-card__badge--undetected">✅ Undetected</span>
+        </div>
+        <p class="status-card__text">
+          Ürün şu anda tamamen güvenli ve tespit edilmemiş durumda. Sorunsuz bir 
+          şekilde kullanabilirsiniz.
+        </p>
+      </div>
+      <div class="status-card reveal reveal-delay-3" style="grid-column: 1 / -1; max-width: 488px; margin: 0 auto;">
+        <div class="status-card__header">
+          <h3 class="status-card__name">Val-Private</h3>
+          <span class="status-card__badge status-card__badge--undetected">✅ Undetected</span>
+        </div>
+        <p class="status-card__text">
+          Ürün şu anda tamamen güvenli ve tespit edilmemiş durumda. Sorunsuz bir 
+          şekilde kullanabilirsiniz.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__logo">
+      <div class="footer__logo-icon">
+        <img src="assets/logo.png" alt="Jacob-Ware Logo">
+      </div>
+      <span>Jacob-Ware</span>
+    </div>
+    <p class="footer__text">© 2026 Jacob-Ware Software — Tüm Hakları Saklıdır</p>
+    <div class="footer__links">
+      <a href="index.html" class="footer__link">Ana Sayfa</a>
+      <a href="products.html" class="footer__link">Ürünler</a>
+      <a href="https://discord.gg/jacobware" class="footer__link">Discord</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

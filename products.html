@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jacob-Ware Ürünler — VGC-Private, Emulator-Private ve Val-Private çözümleri.">
+  <title>Ürünler - Jacob-Ware</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    .products-hero {
+      padding: 140px 48px 60px;
+      text-align: center;
+    }
+    .products-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      animation: heroFadeIn 0.8s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    .products-hero__sub {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      animation: heroFadeIn 0.8s 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    .pricing__grid--3 {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.3), #fff, rgba(255,255,255,0.3));
+      opacity: 0;
+      transition: opacity var(--transition-smooth);
+    }
+    .pricing-card:hover {
+      border-color: var(--border-card-hover);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-6px);
+    }
+    .pricing-card:hover::before { opacity: 1; }
+    .pricing-card--featured { border-color: rgba(255,255,255,0.12); }
+    .pricing-card--featured::before { opacity: 1; }
+    .pricing-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .pricing-card__name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* Slideshow in pricing cards */
+    .pricing-card__slideshow {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 180px;
+      margin: 16px 0;
+    }
+    .pricing-card__slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      filter: grayscale(0.3);
+    }
+    .pricing-card__slideshow img.active { opacity: 1; }
+    .pricing-card:hover .pricing-card__slideshow img.active { transform: scale(1.03); transition: transform 0.6s ease, opacity 1s ease-in-out; }
+
+
+
+    .pricing-card__features {
+      margin: 12px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pricing-card__feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .pricing-card__feature::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .pricing-card__pricing {
+      margin: 8px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pricing-card__pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+    .pricing-card__pricing-row span:first-child { color: var(--text-secondary); }
+    .pricing-card__pricing-row span:last-child { color: var(--text-primary); font-weight: 700; font-family: var(--font-display); }
+    .pricing-card__cta { margin-top: auto; }
+    .pricing-card__cta .btn { width: 100%; justify-content: center; }
+
+    .pricing-card--coming-soon { opacity: 0.7; position: relative; }
+    .pricing-card--coming-soon::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(5,5,5,0.3);
+      border-radius: var(--radius-xl);
+      pointer-events: none;
+    }
+    .coming-soon-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px;
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2.5px solid rgba(255,255,255,0.1);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 1024px) { .pricing__grid--3 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .products-hero { padding: 120px 24px 40px; } }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow ambient-glow--1"></div>
+  <div class="ambient-glow ambient-glow--2"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon"><img src="assets/logo.png" alt="Jacob-Ware Logo"></div>
+      <span>Jacob-Ware</span>
+    </a>
+    <ul class="navbar__links" id="navLinks">
+      <li><a href="index.html" class="navbar__link">Ana Sayfa</a></li>
+      <li><a href="products.html" class="navbar__link navbar__link--active">Ürünler</a></li>
+      <li><a href="announcements.html" class="navbar__link">📢 Duyurular</a></li>
+      <li><a href="https://discord.gg/jacobware" target="_blank" class="navbar__link navbar__link--accent">Discord</a></li>
+    </ul>
+    <div class="navbar__hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="products-hero">
+    <h1 class="products-hero__title">Ürünlerimiz</h1>
+    <p class="products-hero__sub">Oyun ihtiyaçlarınız için mükemmel paketi seçin</p>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="pricing__grid--3">
+
+      <!-- VGC-Private -->
+      <div class="pricing-card pricing-card--featured reveal reveal-delay-1">
+        <div class="pricing-card__header">
+          <h2 class="pricing-card__name">VGC-Private</h2>
+          <span class="product-card__badge product-card__badge--popular">Popüler</span>
+        </div>
+        <div class="pricing-card__slideshow" data-slideshow>
+          <img src="assets/vgc-private-1.png" alt="VGC Private 1" class="active">
+          <img src="assets/vgc-private-2.png" alt="VGC Private 2">
+          <img src="assets/vgc-private-3.png" alt="VGC Private 3">
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">
+          Got V4lorant access issues stopping you from playing?
+          Tired of complicated setups, sp00fing, and wasting hours just to get back in?
+          <strong style="color:var(--text-primary);display:block;margin-top:8px;">SAY GOODBYE TO V4NGU4RD</strong>
+        </p>
+        <p style="font-size:0.88rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">ONE-CLICK ACCESS SYSTEM</p>
+        <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">
+          No manual setup. No extra tools. No step-by-step headaches. NO V4NGU4RD. Launch once — you're ready to play.
+        </p>
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">Completely disables VGC</div>
+          <div class="pricing-card__feature">Byp4ss V4lorant HWID B4n (VAN 152)</div>
+          <div class="pricing-card__feature">One-click launch — no configuration needed</div>
+          <div class="pricing-card__feature">No extra PC needed</div>
+          <div class="pricing-card__feature">Stable and error-free</div>
+          <div class="pricing-card__feature">No disconnection and kick issues</div>
+          <div class="pricing-card__feature">No external tools or complex processes</div>
+          <div class="pricing-card__feature">Designed for instant usability</div>
+        </div>
+        <div class="pricing-card__pricing">
+          <div class="pricing-card__pricing-row"><span>3 Days</span><span>$40</span></div>
+          <div class="pricing-card__pricing-row"><span>7 Days</span><span>$75</span></div>
+          <div class="pricing-card__pricing-row"><span>Month</span><span>$250</span></div>
+        </div>
+        <div class="pricing-card__cta">
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--primary"><span class="btn__icon">🛒</span> Satın Al</a>
+        </div>
+      </div>
+
+      <!-- Emulator-Private -->
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-card__header">
+          <h2 class="pricing-card__name">Emulator-Private</h2>
+          <span class="product-card__badge product-card__badge--special">Özel</span>
+        </div>
+        <div class="pricing-card__slideshow" data-slideshow>
+          <img src="assets/emulator-private-1.png" alt="Emulator Private 1" class="active">
+          <img src="assets/emulator-private-2.png" alt="Emulator Private 2">
+        </div>
+        <p style="font-size:0.92rem;font-weight:700;color:var(--text-primary);margin-bottom:12px;">Private Emu</p>
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">Completely uninstall VGC</div>
+          <div class="pricing-card__feature">Bypasses VAN152 & all VAN errors</div>
+          <div class="pricing-card__feature">Play with Vanguard closed</div>
+          <div class="pricing-card__feature">Use any detected or undetected cheats</div>
+          <div class="pricing-card__feature">One-click launch</div>
+          <div class="pricing-card__feature">No extra PC or tools required</div>
+          <div class="pricing-card__feature">Instant usability</div>
+        </div>
+        <div class="pricing-card__pricing">
+          <div class="pricing-card__pricing-row"><span>1 Day Key</span><span>$10</span></div>
+          <div class="pricing-card__pricing-row"><span>3 Day Key</span><span>$18</span></div>
+          <div class="pricing-card__pricing-row"><span>7 Day Key</span><span>$32</span></div>
+          <div class="pricing-card__pricing-row"><span>15 Day Key</span><span>$52</span></div>
+          <div class="pricing-card__pricing-row"><span>30 Day Key</span><span>$70</span></div>
+          <div class="pricing-card__pricing-row"><span>90 Day Key</span><span>$115</span></div>
+          <div class="pricing-card__pricing-row"><span>Lifetime Key</span><span>$175</span></div>
+        </div>
+        <div class="pricing-card__cta">
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--primary"><span class="btn__icon">🛒</span> Satın Al</a>
+        </div>
+      </div>
+
+      <!-- Val-Private -->
+      <div class="pricing-card reveal reveal-delay-3">
+        <div class="pricing-card__header">
+          <h2 class="pricing-card__name">Val-Private</h2>
+          <span class="product-card__badge product-card__badge--popular">Popüler</span>
+        </div>
+        <div class="pricing-card__slideshow" data-slideshow>
+          <img src="assets/val-private-1.png" alt="Val Private 1" class="active">
+          <img src="assets/val-private-2.jpg" alt="Val Private 2">
+        </div>
+        <p style="font-size:0.92rem;font-weight:700;color:var(--text-primary);margin-bottom:12px;">Premium Yazılım Deneyimi</p>
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">Gelişmiş Performans Optimizasyonu</div>
+          <div class="pricing-card__feature">Kesintisiz ve Hızlı Erişim</div>
+          <div class="pricing-card__feature">Genişletilmiş Görsel Arayüz Desteği</div>
+          <div class="pricing-card__feature">Özel Sistem İyileştirmeleri</div>
+          <div class="pricing-card__feature">Otomatik Güncelleme Sistemi</div>
+          <div class="pricing-card__feature">7/24 Teknik Destek</div>
+          <div class="pricing-card__feature">Kolay Kurulum</div>
+        </div>
+        <div class="pricing-card__pricing">
+          <div class="pricing-card__pricing-row"><span>3 Day Key</span><span>$10</span></div>
+          <div class="pricing-card__pricing-row"><span>1 Week Key</span><span>$25</span></div>
+          <div class="pricing-card__pricing-row"><span>1 Month Key</span><span>$40</span></div>
+          <div class="pricing-card__pricing-row"><span>Lifetime Key</span><span>$60</span></div>
+        </div>
+        <div class="pricing-card__cta">
+          <a href="https://discord.gg/jacobware" target="_blank" class="btn btn--primary"><span class="btn__icon">🛒</span> Satın Al</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="section__header reveal">
+      <h2 class="section__title">Sıkça Sorulan Sorular</h2>
+      <p class="section__subtitle">Satın alma öncesi bilgiler</p>
+    </div>
+    <div class="faq__list">
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-item__question" onclick="toggleFaq(this)"><span>Ürünleri nasıl satın alabilirim?</span><span class="faq-item__icon">+</span></div>
+        <div class="faq-item__answer"><p>Discord sunucumuza katılarak satış kanalından sipariş verebilirsiniz. Ödeme sonrası ürününüz anında aktifleştirilir.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-item__question" onclick="toggleFaq(this)"><span>Hangi ödeme yöntemlerini kabul ediyorsunuz?</span><span class="faq-item__icon">+</span></div>
+        <div class="faq-item__answer"><p>Kripto para, banka havalesi ve çeşitli dijital ödeme yöntemlerini kabul etmekteyiz.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-item__question" onclick="toggleFaq(this)"><span>Ürün güncellemeleri ücretli mi?</span><span class="faq-item__icon">+</span></div>
+        <div class="faq-item__answer"><p>Hayır, aktif abonelik süreniz boyunca tüm güncellemeler ücretsizdir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo">
+      <div class="footer__logo-icon"><img src="assets/logo.png" alt="Jacob-Ware Logo"></div>
+      <span>Jacob-Ware</span>
+    </div>
+    <p class="footer__text">© 2026 Jacob-Ware Software — Tüm Hakları Saklıdır</p>
+    <div class="footer__links">
+      <a href="index.html" class="footer__link">Ana Sayfa</a>
+      <a href="products.html" class="footer__link">Ürünler</a>
+      <a href="https://discord.gg/jacobware" class="footer__link">Discord</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Product Card Slideshows
+    document.querySelectorAll('[data-slideshow]').forEach(slideshow => {
+      const imgs = slideshow.querySelectorAll('img');
+      if (imgs.length < 2) return;
+      let idx = 0;
+      setInterval(() => {
+        imgs[idx].classList.remove('active');
+        idx = (idx + 1) % imgs.length;
+        imgs[idx].classList.add('active');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
